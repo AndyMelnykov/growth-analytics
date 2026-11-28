@@ -1,1 +1,2 @@
 """Check modules. Importing one registers its checks; each is added to this file as it lands."""
+from data_checks.checks import schema  # noqa: F401
