@@ -122,3 +122,12 @@ def write_raw(
 
 def run(check_id: str, snap: Snapshot, cfg: CheckConfig = FIXTURE_CONFIG) -> CheckResult:
     return get_check(check_id).evaluate(snap, cfg)
+
+
+def garbage_snapshot() -> Snapshot:
+    """Every field of row 0 in every source is "?", plus an all-null usage row and junk metadata."""
+    records = copy.deepcopy(CLEAN)
+    for rows in records.values():
+        rows[0] = {key: "?" for key in rows[0]}
+    records["feature_usage_events"].append({key: None for key in CLEAN["feature_usage_events"][0]})
+    return make_snapshot(metadata={"users_with_real_time_collab": "?"}, **records)
