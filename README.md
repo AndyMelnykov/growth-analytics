@@ -272,6 +272,7 @@ an unexplained AI insight.
 - [Funnel metrics](docs/funnel_metrics.md): definitions, views and caveats for
 	the acquisition, activation, aha-moment and habit-moment analytics;
 	[funnel_report.txt](docs/funnel_report.txt) is the output on the committed data.
+- [Data consistency checks](docs/data_checks.md): raw-data checks for a daily cron job or CI gate.
 - [Project references](references.md): related open-source projects and tools.
 
 The data dictionary and lineage are design artifacts generated from contracts
